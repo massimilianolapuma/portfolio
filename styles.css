@@ -82,6 +82,7 @@ em{font-family:Georgia,serif;font-weight:400}
 .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
 .tags span{padding:6px 9px;border:1px solid #5a5752;border-radius:20px;color:var(--soft)}
 .project-video{margin:36px 0 0}
+.project-shot{display:block;width:100%;height:auto;margin-top:36px}
 .project-video video{display:block;width:100%;aspect-ratio:16/9;background:#0f172a}
 .video-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .video-button{min-height:44px;padding:9px 18px;border:1px solid var(--soft);border-radius:99px;color:var(--paper);background:transparent;font:500 13px "DM Mono",monospace;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
