@@ -1,43 +1,59 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const toggles = [...document.querySelectorAll(".sound-toggle[data-video]")];
+const video = document.getElementById("cubelite-video");
+const playButton = document.querySelector("[data-play]");
+const soundButton = document.querySelector("[data-sound]");
 
-const setSound = (toggle, on) => {
-  const video = document.getElementById(toggle.dataset.video);
-  video.muted = !on;
-  if (on && video.paused) video.play();
-  toggle.setAttribute("aria-pressed", String(on));
-  toggle.querySelector("b").textContent = on ? "Disattiva audio" : "Attiva audio";
+// Visitors who ask for less motion start the video themselves; a pause they choose is respected.
+let wantsPlayback = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let touchesScreen = false;
+let mostlyVisible = false;
+// Set when the visitor starts the video while only a strip of it shows; lasts until it leaves the screen.
+let startedByHand = false;
+
+const applyPlayback = () => {
+  if (wantsPlayback && (mostlyVisible || startedByHand)) video.play().catch(() => {});
+  else video.pause();
 };
 
-toggles.forEach((toggle) => {
-  toggle.addEventListener("click", () => {
-    const on = toggle.getAttribute("aria-pressed") !== "true";
-    // Only one video plays sound at a time.
-    if (on) toggles.forEach((other) => other !== toggle && setSound(other, false));
-    setSound(toggle, on);
-  });
+const startByHand = () => {
+  wantsPlayback = true;
+  startedByHand = true;
+  if (!touchesScreen) video.scrollIntoView({ block: "nearest", behavior: "instant" });
+  applyPlayback();
+};
+
+// The label follows the real state, so it stays right when the browser refuses to play.
+const updateLabel = () => {
+  playButton.textContent = video.paused ? "Avvia video" : "Metti in pausa";
+};
+video.addEventListener("play", updateLabel);
+video.addEventListener("pause", updateLabel);
+
+playButton.addEventListener("click", () => {
+  if (video.paused) {
+    startByHand();
+  } else {
+    wantsPlayback = false;
+    applyPlayback();
+  }
 });
 
-const inviewVideos = document.querySelectorAll("video[data-inview]");
+soundButton.addEventListener("click", () => {
+  video.muted = !video.muted;
+  soundButton.textContent = video.muted ? "Attiva audio" : "Disattiva audio";
+  soundButton.setAttribute("aria-pressed", String(!video.muted));
+  if (!video.muted) startByHand();
+});
 
-if (reduceMotion) {
-  // Show the poster frames until the visitor asks for playback.
-  inviewVideos.forEach((video) => {
-    video.removeAttribute("autoplay");
-    video.pause();
-  });
-} else {
-  // Play only while on screen: saves bandwidth and CPU, and the off-screen video falls silent.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach(({ target, isIntersecting }) => {
-        if (isIntersecting) target.play().catch(() => {});
-        else target.pause();
-      });
-    },
-    { threshold: 0.4 },
-  );
-  inviewVideos.forEach((video) => observer.observe(video));
-}
+// Play only while on screen: saves bandwidth and CPU, and the off-screen video falls silent.
+new IntersectionObserver(
+  (entries) => {
+    const latest = entries.at(-1);
+    touchesScreen = latest.isIntersecting;
+    mostlyVisible = latest.intersectionRatio >= 0.4;
+    if (!touchesScreen) startedByHand = false;
+    applyPlayback();
+  },
+  { threshold: [0, 0.4] },
+).observe(video);
