@@ -11,8 +11,7 @@
         "--no-sandbox",
         "--autoplay-policy=no-user-gesture-required"
       ]
-    },
-    "hideElements": ".round-link span[aria-hidden]"
+    }
   },
   "urls": [
     "http://localhost:8080/"

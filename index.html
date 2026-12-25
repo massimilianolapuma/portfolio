@@ -11,6 +11,10 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <svg width="0" height="0" class="icons" aria-hidden="true">
+      <symbol id="arrow-out" viewBox="0 0 16 16"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></symbol>
+      <symbol id="arrow-down" viewBox="0 0 16 16"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" /></symbol>
+    </svg>
     <div class="noise" aria-hidden="true"></div>
     <header class="site-header">
       <a class="brand" href="#top" aria-label="Torna all'inizio">/architect</a>
@@ -21,7 +25,7 @@
         <h1>L'AI prepara,<br />io verifico<br />e <em>decido.</em></h1>
         <div class="hero-bottom">
           <p>Sono un IT System Architect e lavoro tra cloud, DevSecOps e sviluppo. Con l'AI costruisco strumenti che uso davvero, e qui ti faccio vedere come.</p>
-          <a class="round-link" href="#metodo" aria-label="Scopri come lavoro"><span>Scopri</span><span aria-hidden="true">↓</span></a>
+          <a class="round-link" href="#metodo" aria-label="Scopri come lavoro"><span>Scopri</span><svg class="arrow" aria-hidden="true"><use href="#arrow-down" /></svg></a>
         </div>
       </section>
       <section class="focus" id="metodo">
@@ -69,7 +73,7 @@
               <figcaption class="sr-only">Presentazione di CubeLite, in inglese, 30 secondi: trovare, cambiare e gestire i contesti Kubernetes da un'unica interfaccia.</figcaption>
             </figure>
             <div class="project-body">
-              <div><p class="project-description">Legge le configurazioni già presenti sul computer, passa da un ambiente all'altro e mostra lo stato di ciascuno. Non richiede un account e non invia dati di utilizzo.</p><p class="project-links"><a href="https://massimilianolapuma.github.io/cubelite/" aria-label="Sito di CubeLite">Sito <span aria-hidden="true">↗</span></a><a href="https://github.com/massimilianolapuma/cubelite" aria-label="Codice di CubeLite">Codice <span aria-hidden="true">↗</span></a></p></div>
+              <div><p class="project-description">Legge le configurazioni già presenti sul computer, passa da un ambiente all'altro e mostra lo stato di ciascuno. Non richiede un account e non invia dati di utilizzo.</p><p class="project-links"><a href="https://massimilianolapuma.github.io/cubelite/" aria-label="Sito di CubeLite">Sito <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a><a href="https://github.com/massimilianolapuma/cubelite" aria-label="Codice di CubeLite">Codice <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></p></div>
               <div><p class="project-ai"><b>Dove è entrata l'AI</b> Claude ha scritto con me buona parte del codice, e un agente separato, che può solo leggere, rivede le modifiche in cerca di difetti.</p><div class="tags"><span>Kubernetes</span><span>Rust</span><span>Tauri</span><span>macOS, Windows e Linux</span></div></div>
             </div>
           </article>
@@ -80,7 +84,7 @@
             </div>
             <img class="project-shot" src="assets/img/macspace.png" width="1600" height="1006" loading="lazy" alt="MacSpace mostra un archivio di 901 MB come grafico a raggiera: ogni spicchio è una cartella o un file, e quelli tratteggiati in arancione sono da controllare prima di eliminarli." />
             <div class="project-body">
-              <div><p class="project-description">Analizza il disco o una cartella e mostra a colpo d'occhio che cosa pesa di più. Richiede macOS 27.</p><p class="project-links"><a href="https://massimilianolapuma.github.io/macspace/" aria-label="Sito di MacSpace">Sito <span aria-hidden="true">↗</span></a><a href="https://github.com/massimilianolapuma/macspace" aria-label="Codice di MacSpace">Codice <span aria-hidden="true">↗</span></a></p></div>
+              <div><p class="project-description">Analizza il disco o una cartella e mostra a colpo d'occhio che cosa pesa di più. Richiede macOS 27.</p><p class="project-links"><a href="https://massimilianolapuma.github.io/macspace/" aria-label="Sito di MacSpace">Sito <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a><a href="https://github.com/massimilianolapuma/macspace" aria-label="Codice di MacSpace">Codice <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></p></div>
               <div><p class="project-ai"><b>Dove è entrata l'AI</b> Claude ha scritto piani, codice e test. Una seconda AI ha fatto la revisione, e ho fatto verificare i suoi rilievi uno per uno.</p><div class="tags"><span>Swift</span><span>SwiftUI</span><span>macOS</span></div></div>
             </div>
           </article>
@@ -91,20 +95,20 @@
             <h3>FoodMap</h3>
             <p>Un'app per iPhone che tiene d'occhio dispensa e scadenze e propone i pasti partendo da quello che sta per scadere.</p>
             <p class="project-ai"><b>Dove è entrata l'AI</b> Nello sviluppo e nell'app stessa, che sui dispositivi compatibili prepara i menu senza inviare fuori dal telefono allergie e diete.</p>
-            <p class="project-links"><a href="https://massimilianolapuma.github.io/foodmap/" aria-label="Sito di FoodMap">Sito <span aria-hidden="true">↗</span></a><a href="https://github.com/massimilianolapuma/foodmap" aria-label="Codice di FoodMap">Codice <span aria-hidden="true">↗</span></a></p>
+            <p class="project-links"><a href="https://massimilianolapuma.github.io/foodmap/" aria-label="Sito di FoodMap">Sito <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a><a href="https://github.com/massimilianolapuma/foodmap" aria-label="Codice di FoodMap">Codice <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></p>
           </article>
           <article class="project-compact">
             <p class="project-type">In aggiornamento</p>
             <h3>Linee guida cloud e DevOps</h3>
             <p>Regole e modelli pronti, in italiano e in inglese, per progettare piattaforme cloud e rilasciare software potendo tornare indietro.</p>
             <p class="project-ai"><b>Dove è entrata l'AI</b> Agenti distinti fanno la ricerca, scrivono e criticano il testo.</p>
-            <p class="project-links"><a href="https://github.com/massimilianolapuma/cloud-architect-devops" aria-label="Codice di Linee guida cloud e DevOps">Codice <span aria-hidden="true">↗</span></a></p>
+            <p class="project-links"><a href="https://github.com/massimilianolapuma/cloud-architect-devops" aria-label="Codice di Linee guida cloud e DevOps">Codice <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></p>
           </article>
           <article class="project-compact">
             <p class="project-type">Disponibile, installazione manuale</p>
             <h3>Ricerca tra le tab</h3>
             <p>Un'estensione per Chrome che trova la scheda giusta quando ne hai aperte troppe.</p>
-            <p class="project-links"><a href="https://massimilianolapuma.github.io/laricercadielisa/" aria-label="Sito di Ricerca tra le tab">Sito <span aria-hidden="true">↗</span></a><a href="https://github.com/massimilianolapuma/laricercadielisa" aria-label="Codice di Ricerca tra le tab">Codice <span aria-hidden="true">↗</span></a></p>
+            <p class="project-links"><a href="https://massimilianolapuma.github.io/laricercadielisa/" aria-label="Sito di Ricerca tra le tab">Sito <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a><a href="https://github.com/massimilianolapuma/laricercadielisa" aria-label="Codice di Ricerca tra le tab">Codice <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></p>
           </article>
         </div>
       </section>
@@ -134,8 +138,8 @@
     </main>
     <footer id="contact">
       <p>C'è qualcosa, nel tuo lavoro, che ti porta via troppo tempo?</p>
-      <a href="mailto:massi.lapuma@gmail.com">Raccontamelo <span aria-hidden="true">↗</span></a>
-      <div class="footer-bottom"><span>© <span id="year"></span> · Italia</span><span>Sito realizzato con l'aiuto di Claude Code</span><a href="https://github.com/massimilianolapuma">GitHub <span aria-hidden="true">↗</span></a></div>
+      <a href="mailto:massi.lapuma@gmail.com">Raccontamelo <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a>
+      <div class="footer-bottom"><span>© <span id="year"></span> · Italia</span><span>Sito realizzato con l'aiuto di Claude Code</span><a href="https://github.com/massimilianolapuma">GitHub <svg class="arrow" aria-hidden="true"><use href="#arrow-out" /></svg></a></div>
     </footer>
     <script src="script.js"></script>
   </body>
