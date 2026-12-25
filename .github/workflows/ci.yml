@@ -31,8 +31,8 @@ jobs:
         run: |
           python3 -m http.server 8080 &
           for i in $(seq 1 20); do curl -sf http://localhost:8080/ >/dev/null && break; sleep 0.5; done
-      # .marquee i and the round-link arrow are aria-hidden symbol glyphs: axe cannot
-      # measure non-BMP glyphs, so .pa11yci.json hides them (their real contrast is 16:1).
+      # The round-link arrow is an aria-hidden symbol glyph that axe cannot measure, so
+      # .pa11yci.json hides it (its real contrast is 16:1).
       - run: npx --yes pa11y-ci@4.1.1 --config .pa11yci.json
 
   links:
